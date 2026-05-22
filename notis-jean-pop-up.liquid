@@ -1,0 +1,322 @@
+{% comment %}
+  NOTIS JEAN POP UP RESPONSIVE
+  Sección para mostrar notificaciones de compra falsas/aleatorias en Shopify.
+  Edita producto, imagen, color, ciudades y link desde el personalizador del tema.
+{% endcomment %}
+
+{% if section.settings.activar_popup %}
+<div id="custom-sales-popup-{{ section.id }}" class="sales-popup-jean" style="display: none; --popup-color: {{ section.settings.color_principal }};">
+  <a href="{{ section.settings.link_destino }}" class="sales-popup-link-jean">
+    <div class="sales-popup-content-jean">
+      <div class="sales-popup-image-jean">
+        {% if section.settings.imagen_producto != blank %}
+          <img src="{{ section.settings.imagen_producto | image_url: width: 160 }}" alt="{{ section.settings.nombre_producto | escape }}" loading="lazy">
+        {% else %}
+          <div class="sales-popup-placeholder-jean">📦</div>
+        {% endif %}
+      </div>
+
+      <div class="sales-popup-text-jean">
+        <p class="sales-popup-title-jean">
+          <span class="sales-name-jean">Jean</span> de <span class="sales-city-jean">Lima</span> compró
+        </p>
+        <p class="sales-popup-product-jean">
+          {{ section.settings.nombre_producto }}
+        </p>
+        <p class="sales-popup-time-jean">
+          Hace <span class="sales-time-jean">8 minutos</span>
+        </p>
+      </div>
+    </div>
+  </a>
+
+  <button class="sales-popup-close-jean" type="button" aria-label="Cerrar">&times;</button>
+</div>
+
+<style>
+  #custom-sales-popup-{{ section.id }}.sales-popup-jean {
+    position: fixed;
+    bottom: 22px;
+    left: 22px;
+    width: 330px;
+    max-width: calc(100vw - 44px);
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 10px 32px rgba(0,0,0,0.16);
+    z-index: 99999;
+    padding: 11px 13px;
+    font-family: inherit;
+    border: 1px solid rgba(0,0,0,0.06);
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  #custom-sales-popup-{{ section.id }} .sales-popup-link-jean {
+    text-decoration: none;
+    color: #222;
+    display: block;
+  }
+
+  #custom-sales-popup-{{ section.id }} .sales-popup-content-jean {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding-right: 18px;
+  }
+
+  #custom-sales-popup-{{ section.id }} .sales-popup-image-jean {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(244, 122, 31, 0.10);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #custom-sales-popup-{{ section.id }} .sales-popup-image-jean img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  #custom-sales-popup-{{ section.id }} .sales-popup-placeholder-jean {
+    font-size: 26px;
+  }
+
+  #custom-sales-popup-{{ section.id }} .sales-popup-text-jean {
+    font-size: 13.5px;
+    line-height: 1.28;
+    min-width: 0;
+  }
+
+  #custom-sales-popup-{{ section.id }} .sales-popup-title-jean {
+    font-weight: 850;
+    margin: 0 0 3px 0;
+    color: #111;
+  }
+
+  #custom-sales-popup-{{ section.id }} .sales-popup-product-jean {
+    margin: 0 0 3px 0;
+    color: var(--popup-color);
+    font-weight: 900;
+  }
+
+  #custom-sales-popup-{{ section.id }} .sales-popup-time-jean {
+    font-size: 12.3px;
+    color: #666;
+    margin: 0;
+  }
+
+  #custom-sales-popup-{{ section.id }} .sales-popup-close-jean {
+    position: absolute;
+    top: 7px;
+    right: 9px;
+    background: none;
+    border: none;
+    font-size: 19px;
+    cursor: pointer;
+    color: #999;
+    padding: 0;
+    line-height: 1;
+    z-index: 2;
+  }
+
+  #custom-sales-popup-{{ section.id }}.show-desktop-jean {
+    animation: salesInBottomJean 0.38s ease-out forwards;
+  }
+
+  #custom-sales-popup-{{ section.id }}.hide-desktop-jean {
+    animation: salesOutBottomJean 0.32s ease-in forwards;
+  }
+
+  @keyframes salesInBottomJean {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes salesOutBottomJean {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(22px); }
+  }
+
+  @keyframes salesInTopJean {
+    from { opacity: 0; top: -90px; }
+    to { opacity: 1; top: 12px; }
+  }
+
+  @keyframes salesOutTopJean {
+    from { opacity: 1; top: 12px; }
+    to { opacity: 0; top: -90px; }
+  }
+
+  @media screen and (max-width: 768px) {
+    #custom-sales-popup-{{ section.id }}.sales-popup-jean {
+      top: 12px;
+      bottom: auto;
+      left: 12px;
+      right: 12px;
+      width: auto;
+      max-width: none;
+      padding: 10px 12px;
+      border-radius: 17px;
+    }
+
+    #custom-sales-popup-{{ section.id }}.show-mobile-jean {
+      animation: salesInTopJean 0.38s ease-out forwards;
+    }
+
+    #custom-sales-popup-{{ section.id }}.hide-mobile-jean {
+      animation: salesOutTopJean 0.32s ease-in forwards;
+    }
+
+    #custom-sales-popup-{{ section.id }} .sales-popup-image-jean {
+      width: 52px;
+      height: 52px;
+      min-width: 52px;
+      border-radius: 13px;
+    }
+
+    #custom-sales-popup-{{ section.id }} .sales-popup-text-jean {
+      font-size: 13px;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var popup = document.getElementById("custom-sales-popup-{{ section.id }}");
+    if (!popup) return;
+
+    var nombre = popup.querySelector(".sales-name-jean");
+    var ciudad = popup.querySelector(".sales-city-jean");
+    var tiempo = popup.querySelector(".sales-time-jean");
+    var closeBtn = popup.querySelector(".sales-popup-close-jean");
+
+    var nombres = ["Jean", "María", "Andrea", "Camila", "Luciana", "Rosa", "Valeria", "Milagros", "Diana", "Karla", "Sofía", "Fiorella", "Angie", "Daniela", "Paola", "Fernanda", "Carmen", "Brenda"];
+
+    var ciudadesTexto = "{{ section.settings.ciudades | escape }}";
+    var ciudades = ciudadesTexto.split(",").map(function (c) { return c.trim(); }).filter(Boolean);
+    if (ciudades.length === 0) ciudades = ["Lima", "Arequipa", "Trujillo", "Chiclayo", "Cusco"];
+
+    var tiempos = ["3 minutos", "5 minutos", "7 minutos", "8 minutos", "9 minutos", "12 minutos", "15 minutos", "18 minutos", "22 minutos", "27 minutos", "35 minutos"];
+
+    var tiempoVisible = {{ section.settings.tiempo_visible | times: 1000 }};
+    var tiempoEntrePopups = {{ section.settings.tiempo_entre_popups | times: 1000 }};
+    var ocultarTimeout;
+
+    function aleatorio(lista) {
+      return lista[Math.floor(Math.random() * lista.length)];
+    }
+
+    function limpiarClases() {
+      popup.classList.remove("show-desktop-jean", "hide-desktop-jean", "show-mobile-jean", "hide-mobile-jean");
+    }
+
+    function esMovil() {
+      return window.innerWidth <= 768;
+    }
+
+    function ocultarPopup() {
+      limpiarClases();
+      popup.classList.add(esMovil() ? "hide-mobile-jean" : "hide-desktop-jean");
+
+      setTimeout(function () {
+        popup.style.display = "none";
+        limpiarClases();
+      }, 340);
+    }
+
+    function mostrarPopup() {
+      clearTimeout(ocultarTimeout);
+      nombre.textContent = aleatorio(nombres);
+      ciudad.textContent = aleatorio(ciudades);
+      tiempo.textContent = aleatorio(tiempos);
+      limpiarClases();
+      popup.style.display = "block";
+      popup.classList.add(esMovil() ? "show-mobile-jean" : "show-desktop-jean");
+      ocultarTimeout = setTimeout(ocultarPopup, tiempoVisible);
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        ocultarPopup();
+      });
+    }
+
+    setTimeout(mostrarPopup, 2500);
+    setInterval(mostrarPopup, tiempoEntrePopups);
+  });
+</script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Notis Jean Pop Up",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "activar_popup",
+      "label": "Activar notificación",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "nombre_producto",
+      "label": "Nombre del producto",
+      "default": "El Exfoliante Orange"
+    },
+    {
+      "type": "image_picker",
+      "id": "imagen_producto",
+      "label": "Imagen del producto"
+    },
+    {
+      "type": "color",
+      "id": "color_principal",
+      "label": "Color principal",
+      "default": "#F47A1F"
+    },
+    {
+      "type": "text",
+      "id": "ciudades",
+      "label": "Ciudades separadas por coma",
+      "default": "Lima, Arequipa, Trujillo, Chiclayo, Cusco"
+    },
+    {
+      "type": "url",
+      "id": "link_destino",
+      "label": "Link al hacer clic",
+      "default": "/collections/all"
+    },
+    {
+      "type": "range",
+      "id": "tiempo_visible",
+      "label": "Segundos visible",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "range",
+      "id": "tiempo_entre_popups",
+      "label": "Cada cuántos segundos aparece",
+      "min": 8,
+      "max": 30,
+      "step": 1,
+      "default": 14
+    }
+  ],
+  "presets": [
+    {
+      "name": "Notis Jean Pop Up"
+    }
+  ]
+}
+{% endschema %}
